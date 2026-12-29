@@ -1,0 +1,164 @@
+
+/* ========================================
+   FQE GLOBAL STYLES
+======================================== */
+
+/* DARK MODE (DEFAULT) */
+
+:root {
+    color-scheme: dark;
+
+    --background: #031009;
+    --surface: #072017;
+    --field: #04170f;
+    --border: #245340;
+
+    --text: #f0f8f4;
+    --muted: #aac7bb;
+    --accent: #36ed9e;
+    --error: #ffb4ab;
+
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    --font-mono: ui-monospace, SFMono-Regular,
+        Consolas, monospace;
+
+    --radius: 12px;
+}
+
+/* ========================================
+   LIGHT MODE
+======================================== */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #f0f8f2;
+    --surface: #eaf4ed;
+    --field: #ffffff;
+    --border: #cdded1;
+
+    --text: #001f17;
+    --muted: #53705e;
+    --accent: #087d4e;
+    --error: #a32121;
+
+    /* Keep square corners on other light-mode elements */
+    --radius: 0px;
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 280px;
+    min-height: 100vh;
+
+    background: radial-gradient(
+        ellipse at 55% 50%,
+        #082218,
+        var(--background) 75%
+    );
+
+    color: var(--text);
+    font-family: var(--font-sans);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Light-mode page background */
+
+:root[data-theme="light"] body {
+    background: var(--background);
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+input,
+select {
+    color: var(--text);
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   LIGHT MODE FORM OVERRIDES
+======================================== */
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] select {
+    background: var(--field);
+    color: var(--text);
+}
+
+/* ========================================
+   THEME TRANSITIONS
+======================================== */
+
+.panel,
+.topbar,
+input,
+select,
+button,
+a {
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

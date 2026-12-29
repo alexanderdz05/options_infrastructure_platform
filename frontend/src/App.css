@@ -1,0 +1,609 @@
+/* ========================================
+   1. PAGE LAYOUT
+======================================== */
+
+.shell {
+    width: min(100% - 48px, 1440px);
+    margin: auto;
+}
+
+main {
+    min-width: 0;
+}
+
+/* ========================================
+   2. NAVIGATION BAR
+======================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding: 16px 0;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Branding */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand strong {
+    font-size: 1.6rem;
+    letter-spacing: -0.1em;
+}
+
+.brand span {
+    border-left: 1px solid var(--border);
+    padding-left: 12px;
+    color: var(--accent);
+
+    font: 0.72rem var(--font-mono);
+    text-transform: uppercase;
+}
+
+/* Navigation links */
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.topbar nav a {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 9px 10px;
+    background: transparent;
+    color: var(--muted);
+
+    border-bottom: 2px solid transparent;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.topbar nav a:hover {
+    color: var(--text);
+}
+
+/* Active navigation section */
+
+.topbar nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* Theme toggle: same shape and position in both modes */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 125px;
+    height: 38px;
+    padding: 0 10px;
+    margin-left: 8px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 0.8rem;
+    font-weight: 650;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ========================================
+   3. TYPOGRAPHY
+======================================== */
+
+.eyebrow,
+label {
+    font: 0.7rem var(--font-mono);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    margin: 6px 0;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+h2,
+h3 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+.muted {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ========================================
+   4. HERO SECTION
+======================================== */
+
+.hero {
+    padding: 24px 0 16px;
+}
+
+.hero .eyebrow {
+    color: var(--accent);
+}
+
+.hero > p:last-child {
+    color: var(--muted);
+}
+
+/* ========================================
+   5. PANELS
+======================================== */
+
+.panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-body {
+    padding: 16px 18px;
+    display: grid;
+    gap: 13px;
+}
+
+.panel-body p,
+.panel-body li {
+    color: var(--muted);
+}
+
+/* ========================================
+   6. AVAILABLE UNDERLYINGS
+======================================== */
+
+.coverage {
+    padding: 14px 20px;
+    margin-bottom: 16px;
+}
+
+.coverage span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   7. DASHBOARD LAYOUT
+======================================== */
+
+.workspace,
+.api-grid {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+}
+
+.workspace {
+    align-items: stretch;
+    grid-template-columns:
+        minmax(245px, 1fr)
+        minmax(0, 2.55fr);
+}
+
+.api-grid {
+    grid-template-columns: 1.25fr 1fr;
+}
+
+/* ========================================
+   8. DATASET FILTERS
+======================================== */
+
+.filters {
+    display: grid;
+    gap: 13px;
+
+    margin: 0;
+    padding: 16px 18px;
+    min-width: 0;
+    border: 0;
+}
+
+label {
+    display: grid;
+    gap: 5px;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+
+    background: var(--field);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    font: 0.85rem var(--font-sans);
+}
+
+.filters :disabled {
+    cursor: default;
+}
+
+.filters input:hover,
+.filters select:hover {
+    border-color: var(--accent);
+}
+
+/* ========================================
+   9. BUTTONS
+======================================== */
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.primary,
+.secondary {
+    padding: 8px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.primary {
+    background: var(--accent);
+    color: var(--background);
+    border-color: var(--accent);
+}
+
+.secondary {
+    background: var(--field);
+    color: var(--accent);
+}
+
+.primary:not(:disabled):hover {
+    filter: brightness(1.1);
+}
+
+.secondary:not(:disabled):hover {
+    border-color: var(--accent);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* ========================================
+   10. DATA PREVIEW
+======================================== */
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.formats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.formats span {
+    padding: 9px 10px;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: 0;
+    border-bottom: 2px solid var(--accent);
+
+    font-weight: 650;
+}
+
+/* ========================================
+   11. OPTIONS DATA TABLE
+======================================== */
+
+.table-container {
+    width: 100%;
+    min-width: 0;
+    max-height: 420px;
+    overflow: auto;
+}
+
+.quotes-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.quotes-table thead {
+    background: var(--field);
+}
+
+.quotes-table th {
+    position: sticky;
+    top: 0;
+    background: var(--field);
+    padding: 13px 12px;
+
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+.quotes-table td {
+    padding: 12px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+.quotes-table tbody tr:hover {
+    background: var(--field);
+}
+
+/* ========================================
+   12. PREVIEW STATES
+======================================== */
+
+.preview-placeholder {
+    flex: 1;
+    display: grid;
+    place-items: center;
+
+    min-height: 280px;
+    margin: 18px;
+    padding: 16px;
+
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   13. API ACCESS SECTION
+======================================== */
+
+.api-section {
+    margin-top: 24px;
+}
+
+.api-section > h2 {
+    margin-bottom: 12px;
+    font-size: 1.35rem;
+}
+
+.endpoint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.endpoint code {
+    flex: 1;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+}
+
+.endpoint strong {
+    color: var(--accent);
+}
+
+ol {
+    margin: 0;
+    padding-left: 24px;
+}
+
+li + li {
+    margin-top: 8px;
+}
+
+/* ========================================
+   14. FOOTER
+======================================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    margin-top: 24px;
+    padding: 16px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+/* ========================================
+   15. SCROLL BEHAVIOR
+======================================== */
+
+#data-explorer,
+#api-access {
+    scroll-margin-top: 110px;
+}
+
+/* ========================================
+   16. LIGHT MODE ADJUSTMENTS
+======================================== */
+
+:root[data-theme="light"] .topbar {
+    background: var(--background);
+}
+
+:root[data-theme="light"] .panel {
+    background: var(--surface);
+}
+
+:root[data-theme="light"] .quotes-table thead {
+    background: var(--field);
+}
+
+:root[data-theme="light"] .primary {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .theme-toggle {
+    background: var(--field);
+    color: var(--text);
+    border-radius: 10px;
+}
+
+:root[data-theme="light"] .theme-toggle:hover {
+    color: var(--accent);
+}
+
+/* ========================================
+   17. RESPONSIVE LAYOUT
+======================================== */
+
+@media (max-width: 780px) {
+    .workspace,
+    .api-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shell {
+        width: calc(100% - 28px);
+    }
+
+    .topbar,
+    footer {
+        flex-wrap: wrap;
+    }
+
+    .topbar nav {
+        width: 100%;
+    }
+
+    .theme-toggle {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        padding: 12px 0;
+    }
+
+    .topbar nav {
+        gap: 4px;
+    }
+
+    .topbar nav a {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+    }
+
+    .theme-toggle {
+        padding: 0 8px;
+        font-size: 0.75rem;
+    }
+
+    .panel-heading,
+    .preview-toolbar {
+        padding: 12px;
+    }
+
+    .preview-placeholder {
+        min-height: 220px;
+        margin: 12px;
+    }
+}
+
+.field-error {
+    color: var(--error);
+    font: 0.8rem var(--font-sans);
+    text-transform: none;
+    letter-spacing: normal;
+}
+[aria-invalid="true"] { border-color: var(--error); }
+.preview-summary:not(:empty) { padding: 14px 18px; }
+.endpoint code { min-width: 0; }
+.endpoint button { flex-shrink: 0; }
+.coverage span { display: block; line-height: 1.8; margin-top: 6px; }
+@media (max-width: 480px) {
+    .topbar { position: static; }
+    .filters input, .filters select { font-size: 1rem; }
+    .primary, .secondary, .theme-toggle { min-height: 44px; }
+}
